@@ -1,6 +1,6 @@
 {
 	"name": "schema-for",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"description": "Tiny, zero-dependency, Zod-4, transform-aware helper that pins a Zod schema's INPUT and OUTPUT types to canonical TypeScript types with EXACT identity.",
 	"keywords": [
 		"zod",
