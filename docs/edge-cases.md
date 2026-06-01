@@ -20,7 +20,7 @@ there are documented corners worth knowing.
 
 All cases below are **empirically verified** against the real `schemaFor`
 (TypeScript 5.9.3, Zod 4.4.3). Most are pinned as `@ts-expect-error` assertions
-in [`packages/schema-for/test/edge-cases.test.ts`](../packages/schema-for/test/edge-cases.test.ts),
+in [`packages/zod-schema-for/test/edge-cases.test.ts`](../packages/zod-schema-for/test/edge-cases.test.ts),
 so they cannot silently drift across TypeScript/Zod upgrades.
 
 ## Two failure directions

@@ -21,7 +21,7 @@ importers:
         specifier: ^0.0.1
         version: 0.0.1
 
-  packages/schema-for:
+  packages/zod-schema-for:
     devDependencies:
       '@types/node':
         specifier: ^25.2.0

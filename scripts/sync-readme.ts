@@ -1,5 +1,5 @@
 // Keeps the verbatim copy-paste helper block in README.md in sync with the real
-// library source (packages/schema-for/src/index.ts).
+// library source (packages/zod-schema-for/src/index.ts).
 //
 //   tsx scripts/sync-readme.ts            # writes README.md in place
 //   tsx scripts/sync-readme.ts --check    # exits non-zero if out of sync (CI)
@@ -17,7 +17,7 @@ import {dirname, join} from 'node:path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 
-const SRC_PATH = join(ROOT, 'packages', 'schema-for', 'src', 'index.ts');
+const SRC_PATH = join(ROOT, 'packages', 'zod-schema-for', 'src', 'index.ts');
 const README_PATH = join(ROOT, 'README.md');
 
 const BEGIN = '<!-- BEGIN: src/index.ts -->';
@@ -53,7 +53,7 @@ function main() {
 	if (check) {
 		if (next !== readme) {
 			console.error(
-				`sync-readme: README.md is OUT OF SYNC with packages/schema-for/src/index.ts.\n` +
+				`sync-readme: README.md is OUT OF SYNC with packages/zod-schema-for/src/index.ts.\n` +
 					`Run "pnpm readme" to update it, then commit the result.`,
 			);
 			process.exit(1);

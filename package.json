@@ -1,5 +1,5 @@
 {
-  "name": "schema-for-monorepo",
+  "name": "zod-schema-for-monorepo",
   "private": true,
   "type": "module",
   "devDependencies": {

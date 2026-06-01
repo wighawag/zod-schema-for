@@ -1,4 +1,4 @@
-# schema-for
+# zod-schema-for
 
 ## 0.1.0
 

@@ -1,4 +1,4 @@
-# schema-for
+# zod-schema-for
 
 > Tiny, zero-dependency, [Zod 4](https://zod.dev) helper that pins a Zod schema's **input** _and_ **output** types to your hand-written canonical TypeScript types — with **exact identity**.
 
@@ -19,11 +19,11 @@ It returns the schema **unchanged** at runtime (zero runtime cost), so
 ## Install
 
 ```sh
-pnpm add -D schema-for
+pnpm add -D zod-schema-for
 pnpm add zod        # zod 4 is a peer dependency
 ```
 
-`schema-for` has **zero runtime dependencies**; `zod` (`^4`) is a peer dependency.
+`zod-schema-for` has **zero runtime dependencies**; `zod` (`^4`) is a peer dependency.
 
 ## Usage
 
@@ -34,7 +34,7 @@ to them, exactly.
 
 ```ts
 import {z} from 'zod';
-import {schemaFor} from 'schema-for';
+import {schemaFor} from 'zod-schema-for';
 
 type User = {id: string; name: string};
 
@@ -52,7 +52,7 @@ handler** wants stronger types (a lowercased hex string, a numeric amount).
 
 ```ts
 import {z} from 'zod';
-import {schemaFor} from 'schema-for';
+import {schemaFor} from 'zod-schema-for';
 
 type Hex = `0x${string}`;
 
@@ -101,7 +101,7 @@ For `type Canonical = {a: string; b: number}`:
 | Input-side drift (transform)                  | not checked (single-arg form)          | ❌ errors                        |
 
 The two **false-passes** (extra keys, narrowed values) are precisely the holes
-`schemaFor` closes. See [`packages/schema-for/test`](./packages/schema-for/test)
+`schemaFor` closes. See [`packages/zod-schema-for/test`](./packages/zod-schema-for/test)
 for the full, type-level proof matrix (validated by `vitest --typecheck`).
 
 ## Caveats (where exact identity can misfire)
@@ -130,7 +130,7 @@ The full, verified matrix (TS 5.9.3, Zod 4.4.3) — including `.brand()` vs
 hand-written brands, records, discriminated unions, and the exact mitigations —
 lives in **[docs/edge-cases.md](./docs/edge-cases.md)**, and is pinned as
 `@ts-expect-error` tests in
-[`packages/schema-for/test/edge-cases.test.ts`](./packages/schema-for/test/edge-cases.test.ts).
+[`packages/zod-schema-for/test/edge-cases.test.ts`](./packages/zod-schema-for/test/edge-cases.test.ts).
 
 ## No dependency? Copy this.
 
@@ -217,7 +217,7 @@ export const schemaFor =
 ## Development
 
 This is a pnpm monorepo. The package lives under
-[`packages/schema-for`](./packages/schema-for).
+[`packages/zod-schema-for`](./packages/zod-schema-for).
 
 ```sh
 pnpm install
