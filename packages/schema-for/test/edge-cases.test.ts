@@ -86,4 +86,99 @@ describe('schemaFor edge cases (exact-identity quirks)', () => {
 		);
 		void unknownProbe;
 	});
+
+	it('zod-side intersection (.and) vs flat canonical -> FALSE ALARM (mirror of canonical-side intersection)', () => {
+		type FlatAB = {a: number; b: string};
+		const interFalseAlarm = schemaFor<FlatAB>()(
+			// @ts-expect-error false alarm: z.and() infers `{a} & {b}`, not flat `{a; b}`
+			z.object({a: z.number()}).and(z.object({b: z.string()})),
+		);
+		void interFalseAlarm;
+
+		// The fix: pin against the intersection shape (or use a single z.object).
+		const interFix = schemaFor<{a: number} & {b: string}>()(
+			z.object({a: z.number()}).and(z.object({b: z.string()})),
+		);
+		void interFix;
+	});
+
+	it('nested object identity recurses -> extra/wrong nested key correctly REJECTED', () => {
+		type Nested = {user: {id: string; name: string}};
+		const nestedGood = schemaFor<Nested>()(
+			z.object({user: z.object({id: z.string(), name: z.string()})}),
+		);
+		void nestedGood;
+
+		const nestedExtra = schemaFor<Nested>()(
+			// @ts-expect-error correct: extra key `x` in the nested object
+			z.object({
+				user: z.object({id: z.string(), name: z.string(), x: z.boolean()}),
+			}),
+		);
+		void nestedExtra;
+	});
+
+	it('tuple vs array are distinct -> correctly REJECTED', () => {
+		type Tup = {pair: [string, number]};
+		const tupGood = schemaFor<Tup>()(
+			z.object({pair: z.tuple([z.string(), z.number()])}),
+		);
+		void tupGood;
+
+		const tupAsArr = schemaFor<Tup>()(
+			// @ts-expect-error correct: `string[]` is not the tuple `[string, number]`
+			z.object({pair: z.array(z.string())}),
+		);
+		void tupAsArr;
+	});
+
+	it('z.enum drift vs literal union -> correctly REJECTED', () => {
+		type Role = {role: 'admin' | 'user'};
+		const enumGood = schemaFor<Role>()(
+			z.object({role: z.enum(['admin', 'user'])}),
+		);
+		void enumGood;
+
+		const enumWider = schemaFor<Role>()(
+			// @ts-expect-error correct: enum widened with an extra member `guest`
+			z.object({role: z.enum(['admin', 'user', 'guest'])}),
+		);
+		void enumWider;
+	});
+
+	it('.default() single type param (input optional, output required) -> correctly REJECTED', () => {
+		// `z.number().default(0)` has input `number | undefined` (optional key) and
+		// output `number`. With one type param Out defaults to In, so output != input.
+		type DefOut = {n: number};
+		const defForgot = schemaFor<DefOut>()(
+			// @ts-expect-error correct: single-param on an asymmetric schema (input is optional)
+			z.object({n: z.number().default(0)}),
+		);
+		void defForgot;
+
+		// The fix: supply both params (input optional, output required).
+		type DefIn = {n?: number};
+		const defGood = schemaFor<DefIn, DefOut>()(
+			z.object({n: z.number().default(0)}),
+		);
+		void defGood;
+	});
+
+	it('z.brand() vs a hand-written branded type -> REJECTED (use Zod brand in the canonical type)', () => {
+		type HandRolledUserId = string & {readonly __brand: 'UserId'};
+		const handRolled = schemaFor<{id: HandRolledUserId}>()(
+			// @ts-expect-error correct: Zod's `string & $brand<'UserId'>` != hand-written brand
+			z.object({id: z.string().brand<'UserId'>()}),
+		);
+		void handRolled;
+
+		// The fix: derive the canonical brand from Zod, pinning both sides
+		// (input is plain `string`, output is the Zod brand).
+		const idSchema = z.string().brand<'UserId'>();
+		type ZodUserId = z.output<typeof idSchema>;
+		const withZodBrand = schemaFor<{id: string}, {id: ZodUserId}>()(
+			z.object({id: idSchema}),
+		);
+		void withZodBrand;
+	});
 });
