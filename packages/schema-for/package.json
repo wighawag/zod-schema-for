@@ -1,0 +1,51 @@
+{
+	"name": "schema-for",
+	"version": "0.0.0",
+	"description": "Tiny, zero-dependency, Zod-4, transform-aware helper that pins a Zod schema's INPUT and OUTPUT types to canonical TypeScript types with EXACT identity.",
+	"keywords": [
+		"zod",
+		"zod4",
+		"typescript",
+		"schema",
+		"types",
+		"validation",
+		"transform",
+		"exact"
+	],
+	"license": "MIT",
+	"publishConfig": {
+		"access": "public"
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"src"
+	],
+	"dependencies": {},
+	"peerDependencies": {
+		"zod": "^4"
+	},
+	"devDependencies": {
+		"@types/node": "^25.2.0",
+		"as-soon": "^0.1.5",
+		"prettier": "^3.8.0",
+		"tsx": "^4.21.0",
+		"typescript": "^5.3.3",
+		"vitest": "^4.0.18",
+		"zod": "^4"
+	},
+	"scripts": {
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"build": "tsc",
+		"dev": "as-soon -w src pnpm build",
+		"test": "vitest run --typecheck",
+		"test:watch": "vitest --typecheck"
+	}
+}
