@@ -6,7 +6,7 @@
 //
 // These are TYPE-LEVEL assertions: they run via `vitest --typecheck`
 // (wired into `pnpm test`). The single runtime check proves the parsed result
-// is a readable object (no morph-fn leak).
+// is a plain, readable object.
 import {describe, it, expect} from 'vitest';
 import {z} from 'zod';
 import {schemaFor} from '../src/index.js';
@@ -34,7 +34,7 @@ describe('schemaFor', () => {
 		);
 		const parsed = Good.parse({address: '0xABCDEF', amount: '1000'});
 
-		// readable object, typed (no morph-fn leak):
+		// readable object, typed:
 		const _readAddr: Hex = parsed.address;
 		const _readAmt: number = parsed.amount;
 		void _readAddr;
