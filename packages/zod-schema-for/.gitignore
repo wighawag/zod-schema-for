@@ -1,4 +1,5 @@
 dist/
 node_modules/
-# README is copied from the repo root at pack/publish time (see prepack/postpack)
+# README and LICENSE are copied from the repo root at pack/publish time (see prepack/postpack)
 README.md
+LICENSE

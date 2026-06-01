@@ -47,7 +47,7 @@
 		"dev": "as-soon -w src pnpm build",
 		"test": "vitest run --typecheck",
 		"test:watch": "vitest --typecheck",
-		"prepack": "cp ../../README.md ./README.md",
-		"postpack": "rm -f ./README.md"
+		"prepack": "cp ../../README.md ./README.md && cp ../../LICENSE ./LICENSE",
+		"postpack": "rm -f ./README.md ./LICENSE"
 	}
 }
